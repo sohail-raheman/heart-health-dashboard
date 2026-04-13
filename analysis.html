@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Analysis Dashboard</title>
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <h2>Heart Health Dashboard</h2>
+      <a href="index.html">Overview</a>
+      <a href="analysis.html">Analysis</a>
+    </aside>
+
+    <main class="main">
+      <div class="header">
+        <h1>Interactive Analysis</h1>
+        <p>Explore sleep, BMI, age group, and risk using interactive visualizations.</p>
+      </div>
+
+      <div class="filter-bar">
+        <label for="genderFilter">Gender</label>
+        <select id="genderFilter">
+          <option value="all">All</option>
+          <option value="1">Male</option>
+          <option value="0">Female</option>
+        </select>
+
+        <label for="ageFilter">Age Group</label>
+        <select id="ageFilter">
+          <option value="all">All</option>
+          <option value="18-29">18-29</option>
+          <option value="30-39">30-39</option>
+          <option value="40-49">40-49</option>
+          <option value="50-59">50-59</option>
+          <option value="60+">60+</option>
+        </select>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <h3>Sleep vs Risk</h3>
+          <div id="sleepChart"></div>
+          <p class="chart-note">
+            This scatter plot shows the relationship between sleep hours and risk index. The overall pattern suggests that
+            lower sleep duration is generally associated with higher risk values. Users can also filter the data to examine
+            how this relationship changes across gender and age groups.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>BMI Category × Age Group Heatmap</h3>
+          <div id="heatmapChart"></div>
+          <p class="chart-note">
+            This heatmap compares average risk across BMI categories and age groups. Darker cells indicate higher average
+            risk, helping users quickly identify which combinations are most concerning. The visualization highlights that
+            higher BMI categories tend to show elevated risk levels across multiple age groups.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Sleep Category vs Average Risk</h3>
+          <div id="barChart"></div>
+          <p class="chart-note">
+            This bar chart summarizes the average risk index for low, normal, and high sleep groups. It helps simplify the
+            sleep-risk relationship by showing category-level differences. Clicking a bar filters the scatter plot, making
+            it easier to connect grouped trends with the detailed point distribution.
+          </p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
